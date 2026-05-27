@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 重点检查这里：namespace 必须是 org.example.mapper.DoctorMapper -->
+<mapper namespace="org.example.mapper.DoctorMapper">
+
+    <select id="getById" parameterType="String" resultType="org.example.hospital.entity.Doctor">
+        SELECT
+        doctor_id AS doctorId,
+        user_id AS userId,
+        dept_id AS deptId,
+        doctor_title AS doctorTitle,
+        doctor_expertise AS doctorExpertise,
+        doctor_avatar AS doctorAvatar,
+        doctor_status AS doctorStatus,
+        create_time AS createTime,
+        update_time AS updateTime
+        FROM doctor
+        WHERE doctor_id = #{doctorId}
+    </select>
+
+    <select id="getAll" resultType="org.example.hospital.entity.Doctor">
+        SELECT
+        doctor_id AS doctorId,
+        user_id AS userId,
+        dept_id AS deptId,
+        doctor_title AS doctorTitle,
+        doctor_expertise AS doctorExpertise,
+        doctor_avatar AS doctorAvatar,
+        doctor_status AS doctorStatus,
+        create_time AS createTime,
+        update_time AS updateTime
+        FROM doctor
+    </select>
+    <update id="updateDoctor" parameterType="org.example.hospital.entity.Doctor">
+        UPDATE doctor SET
+        user_id = #{userId},
+        dept_id = #{deptId},
+        doctor_title = #{doctorTitle},
+        doctor_expertise = #{doctorExpertise},
+        doctor_avatar = #{doctorAvatar},
+        doctor_status = #{doctorStatus},
+        update_time = #{updateTime}
+        WHERE doctor_id = #{doctorId}
+    </update>
+
+    <insert id="insert" parameterType="org.example.hospital.entity.Doctor">
+        INSERT INTO doctor (
+        doctor_id,
+        user_id,
+        dept_id,
+        doctor_title,
+        doctor_expertise,
+        doctor_avatar,
+        doctor_status,
+        create_time,
+        update_time
+        ) VALUES (
+        #{doctorId},
+        #{userId},
+        #{deptId},
+        #{doctorTitle},
+        #{doctorExpertise},
+        #{doctorAvatar},
+        #{doctorStatus},
+        #{createTime},
+        #{updateTime}
+        )
+    </insert>
+
+    <delete id="deleteById" parameterType="String">
+        DELETE FROM doctor
+        WHERE doctor_id = #{doctorId}
+    </delete>
+
+</mapper>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.SchedulingMapper">
+
+    <resultMap id="BaseResultMap" type="org.example.hospital.entity.Scheduling">
+        <id column="schedule_id" property="scheduleId"/>
+        <result column="doctor_id" property="doctorId"/>
+        <!-- 把 dept_id 这一行删掉！ -->
+        <result column="scheduling_date" property="schedulingDate"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="total_num" property="totalNum"/>
+        <result column="remain_num" property="remainNum"/>
+        <result column="scheduling_status" property="schedulingStatus"/>
+    </resultMap>
+
+    <!-- 新增：去掉 dept_id 和 #{deptId} -->
+    <insert id="insert" parameterType="org.example.hospital.entity.Scheduling">
+        INSERT INTO scheduling
+        (schedule_id, doctor_id, scheduling_date,
+        start_time, end_time, total_num, remain_num, scheduling_status)
+        VALUES
+        (#{scheduleId}, #{doctorId}, #{schedulingDate},
+        #{startTime}, #{endTime}, #{totalNum}, #{remainNum}, #{schedulingStatus})
+    </insert>
+
+    <!-- 修改：也去掉 dept_id -->
+    <update id="updateById" parameterType="org.example.hospital.entity.Scheduling">
+        UPDATE scheduling
+        SET doctor_id = #{doctorId},
+        scheduling_date = #{schedulingDate},
+        start_time = #{startTime},
+        end_time = #{endTime},
+        total_num = #{totalNum},
+        remain_num = #{remainNum},
+        scheduling_status = #{schedulingStatus}
+        WHERE schedule_id = #{scheduleId}
+    </update>
+
+    <!-- 删除 -->
+    <delete id="deleteById" parameterType="string">
+        DELETE FROM scheduling
+        WHERE schedule_id = #{scheduleId}
+    </delete>
+
+    <!-- 根据ID查询 -->
+    <select id="selectById" parameterType="string" resultMap="BaseResultMap">
+        SELECT *
+        FROM scheduling
+        WHERE schedule_id = #{scheduleId}
+    </select>
+
+    <!-- 查询全部 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM scheduling
+    </select>
+
+    <!-- 根据医生ID查询 -->
+    <select id="selectByDoctorId" parameterType="string" resultMap="BaseResultMap">
+        SELECT *
+        FROM scheduling
+        WHERE doctor_id = #{doctorId}
+    </select>
+
+</mapper>

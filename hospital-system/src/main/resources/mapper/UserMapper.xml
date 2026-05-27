@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd"> <!-- 这里我改成了 https -->
+
+<mapper namespace="org.example.mapper.UserMapper">
+
+    <!-- ✅ 根据 user_id 查询用户 -->
+    <select id="selectById" resultType="org.example.hospital.entity.User">
+        SELECT
+        user_id AS userId,
+        user_name AS userName,
+        user_phone AS userPhone,
+        user_password AS userPassword,
+        user_idcard AS userIdcard,
+        user_role AS userRole,
+        user_status AS userStatus,
+        create_time AS createTime,
+        update_time AS updateTime
+        FROM user
+        WHERE user_id = #{userId}
+    </select>
+
+    <!-- ✅ 查询所有用户 -->
+    <select id="selectList" resultType="org.example.hospital.entity.User">
+        SELECT
+        user_id AS userId,
+        user_name AS userName,
+        user_phone AS userPhone,
+        user_password AS userPassword,
+        user_idcard AS userIdcard,
+        user_role AS userRole,
+        user_status AS userStatus,
+        create_time AS createTime,
+        update_time AS updateTime
+        FROM user
+    </select>
+
+    <!-- 🔴 核心修复：根据手机号查询 (请确保这段代码完全覆盖你原来的) -->
+    <select id="selectByPhone" resultType="org.example.hospital.entity.User">
+        SELECT
+        user_id AS userId,
+        user_name AS userName,
+        user_phone AS userPhone,
+        user_password AS userPassword,
+        user_idcard AS userIdcard,
+        user_role AS userRole,
+        user_status AS userStatus,
+        create_time AS createTime,
+        update_time AS updateTime
+        FROM user
+        WHERE user_phone = #{userPhone}
+    </select>
+
+    <!-- ✅ 插入用户 -->
+    <insert id="insert" parameterType="org.example.hospital.entity.User">
+        INSERT INTO user (
+        user_id,
+        user_name,
+        user_phone,
+        user_password,
+        user_idcard,
+        user_role,
+        user_status,
+        create_time,
+        update_time
+        ) VALUES (
+        #{userId},
+        #{userName},
+        #{userPhone},
+        #{userPassword},
+        #{userIdcard},
+        #{userRole},
+        #{userStatus},
+        #{createTime},
+        #{updateTime}
+        )
+    </insert>
+
+    <!-- ✅ 根据 user_id 删除用户 -->
+    <delete id="deleteById">
+        DELETE FROM user WHERE user_id = #{userId}
+    </delete>
+
+</mapper>

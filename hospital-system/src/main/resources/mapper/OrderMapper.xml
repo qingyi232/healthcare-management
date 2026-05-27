@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.OrderMapper">
+
+    <!-- 通用查询结果映射 -->
+    <resultMap id="BaseResultMap" type="org.example.hospital.entity.Order">
+        <id column="order_id" property="orderId" />
+        <result column="user_id" property="userId" />
+        <result column="doctor_id" property="doctorId" />
+        <result column="source_id" property="sourceId" />
+        <result column="patient_name" property="patientName" />
+        <result column="patient_idcard" property="patientIdcard" />
+        <result column="order_amount" property="orderAmount" />
+        <result column="order_status" property="orderStatus" />
+        <result column="pay_time" property="payTime" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <!-- 插入订单 -->
+    <!-- 修复点：这里原来是 `order`，改成了 orders -->
+    <insert id="insert" parameterType="org.example.hospital.entity.Order" useGeneratedKeys="false">
+        INSERT INTO orders (
+        order_id, user_id, doctor_id, source_id,
+        patient_name, patient_idcard,
+        order_amount, order_status, pay_time, create_time
+        )
+        VALUES (
+        #{orderId}, #{userId}, #{doctorId}, #{sourceId},
+        #{patientName}, #{patientIdcard},
+        #{orderAmount}, #{orderStatus}, #{payTime}, #{createTime}
+        )
+    </insert>
+
+    <!-- 根据订单ID查询 -->
+    <!-- 修复点：这里原来是 `orders`，为了统一风格，去掉了反引号 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT *
+        FROM orders
+        WHERE order_id = #{orderId}
+    </select>
+
+    <!-- 根据号源ID查询有效订单 -->
+    <!-- 修复点：这里原来是 `orders`，为了统一风格，去掉了反引号 -->
+    <select id="selectBySourceId" resultMap="BaseResultMap">
+        SELECT *
+        FROM orders
+        WHERE source_id = #{sourceId}
+        AND order_status != 2
+    </select>
+
+</mapper>

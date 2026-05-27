@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.SourceMapper">
+
+    <select id="selectBySchedulingId" resultType="org.example.hospital.entity.Source">
+        SELECT
+        source_id AS sourceId,
+        scheduling_id AS schedulingId,
+        doctor_id AS doctorId,
+        source_time AS sourceTime,
+        source_num AS sourceNum,
+        remain_num AS remainNum,
+        source_price AS sourcePrice,
+        source_status AS sourceStatus,
+        create_time AS createTime
+        FROM source
+        WHERE scheduling_id = #{schedulingId}
+    </select>
+
+</mapper>
